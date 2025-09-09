@@ -1,106 +1,47 @@
-# 🚀 Projeto AWS - Integração S3 + Lambda
+# AWS CloudFormation – Minha Primeira Stack
+**Tatiana Kamioka – Bootcamp Coder Girl Santander, DIO**
 
-Este projeto demonstra como integrar um bucket do **Amazon S3** com uma função **AWS Lambda**, permitindo que arquivos enviados ao bucket acionem automaticamente a execução da função Lambda para validação.
+Projeto desenvolvido como estudo prático de AWS CloudFormation.
 
----
-![Upload no S3](assets/arquivo.jpg)
+## Introdução
+Este projeto foi desenvolvido como parte do desafio de AWS CloudFormation da DIO, com o objetivo de praticar Infraestrutura como Código (IaC) criando e gerenciando recursos AWS de forma automatizada.
 
-## 📌 Arquitetura
+## Objetivos
+- Criar uma Stack com AWS CloudFormation
+- Provisionar instâncias EC2 e configurar servidores web
+- Implementar regras de segurança
+- Documentar todo o processo técnico e aprendizados
 
-- **Amazon S3** → Armazena os arquivos enviados.
-- **AWS Lambda (Python 3.11)** → Função responsável por processar e validar os arquivos.
-- **Amazon CloudWatch Logs** → Armazena os logs de execução da função.
+## Estrutura do Projeto
+- `templates/` – Arquivos YAML/JSON do CloudFormation
+- `images/` – Prints d
 
-Fluxo:
-1. O usuário faz upload de um arquivo no **S3**.
-2. O **evento de criação de objeto** no S3 dispara a função Lambda.
-3. A função Lambda processa o arquivo e retorna o resultado.
-4. Logs ficam disponíveis no **CloudWatch**.
+- `README.md` – Documentação do projeto
 
- ![Execução da Lambda](assets/logs.jpg)
----
+## Diagrama da Stack
+![Diagrama da Stack](images/createaws.jpg)
 
-## 🛠️ Tecnologias Utilizadas
+## Passo a Passo da Implementação
+1. Criar o template CloudFormation (`templates/minha-stack.yaml`)
+2. Executar o template via console AWS ou AWS CLI
+3. Verificar se os recursos foram provisionados corretamente
+4. Capturar prints das telas de execução, instâncias EC2 criadas, S3 buckets, etc.
+5. Registrar insights ou dificuldades encontradas
 
-- AWS S3  
-- AWS Lambda  
-- AWS CloudWatch  
-- Python 3.11  
-- AWS Console & VS Code (com extensão AWS Toolkit)  
+## Prints / Evidências
+- ![Criando Stack](images/step1_criacao_stack.png)
+- ![EC2 Provisionada](images/step2_ec2.png)
+- ![S3 Bucket](images/step3_s3.png)
 
----
+## Conclusão / Aprendizados
+- Prática de Infraestrutura como Código (IaC) com CloudFormation
+- Aprendi a estruturar templates YAML/JSON
+- Entendi a importância de versionamento e organização de stacks
+- Documentei cada passo, tornando o processo reproduzível
 
-## 📷 Demonstração do Passo a Passo
+## Referências
+- [AWS CloudFormation Documentation](https://docs.aws.amazon.com/cloudformation/)
+- Material do Bootcamp Coder Girl Santander – DIO
 
-### 1️⃣ Criando o bucket no S3
-📌 Aqui foi criado o bucket `meu-bucket-step-functions`.
-
-  ![Logs no CloudWatch](assets/metrics.jpg)
-
----
-
-### 2️⃣ Criando a função Lambda
-📌 Criamos a função chamada `validar_arquivo` com código Python inicial:
-
-```python
-import json
-
-def lambda_handler(event, context):
-    return {
-        'statusCode': 200,
-        'body': json.dumps('Hello from Lambda!')
-    }
-
- ![Logs no CloudWatch](assets/metrics1.jpg)
-
-3️⃣ Configurando notificação do S3 → Lambda
-
-📌 Configuramos o evento s3:ObjectCreated no bucket para acionar a função Lambda.
-
-4️⃣ Testando a função Lambda
-
-📌 No console AWS, usamos o botão Testar para verificar se a função estava respondendo.
-
-Exemplo de resposta:
-
-{
-  "statusCode": 200,
-  "body": "\"Erro: Nenhum arquivo informado\""
-}
-
-5️⃣ Upload de Arquivo no S3
-
-📌 Fizemos o upload de um arquivo manualmente pelo console do S3.
-
-6️⃣ Logs no CloudWatch
-
-📌 Cada execução da função Lambda gerou registros no CloudWatch:
-
-Exemplo de log:
-
-REPORT RequestId: beda5939-4bd3-433b-8193-42544a68f998 Duration: 1.34 ms Memory Size: 128 MB
-
-✅ Resultado Final
-
-Sempre que um arquivo é enviado para o bucket S3, a função Lambda é executada automaticamente.
-Os logs podem ser verificados no CloudWatch para confirmar o processamento.
-
-🚀 Como Reproduzir
-
-Criar um bucket no S3.
-
-Criar uma função Lambda em Python.
-
-Configurar notificação de evento do S3 para acionar a função.
-
-Fazer upload de arquivos no bucket.
-
-Monitorar a execução via CloudWatch Logs.
-
-👩‍💻 Autor
-
-Tatiana Kamioka – Bootcamp Coder Girl Santander, DIO  
-Projeto desenvolvido como estudo prático de **AWS Lambda + S3**.
-
-
+Este Projeto faz parte do Bootcamp da DIO, AWS, Coder Girl Santander.
 
