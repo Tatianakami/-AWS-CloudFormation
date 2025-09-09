@@ -28,10 +28,7 @@ Este projeto foi desenvolvido como parte do desafio de AWS CloudFormation da DIO
 4. Capturar prints das telas de execução, instâncias EC2 criadas, S3 buckets, etc.
 5. Registrar insights ou dificuldades encontradas
 
-## Prints / Evidências
-- ![Criando Stack](images/step1_criacao_stack.png)
-- ![EC2 Provisionada](images/step2_ec2.png)
-- ![S3 Bucket](images/step3_s3.png)
+
 
 ## Conclusão / Aprendizados
 - Prática de Infraestrutura como Código (IaC) com CloudFormation
